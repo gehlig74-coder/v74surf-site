@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V74 Surf Co. | Retro surf tees from South Africa</title>
+<meta name="description" content="Retro surf T-shirts from South Africa, pressed by hand. The first drop: seven designs, made to order, delivered to any Pudo locker.">
+<!-- Hidden until launch: remove this line when the real photos are in -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:title" content="V74 Surf Co.">
+<meta property="og:description" content="Retro surf tees from South Africa, pressed by hand.">
+<meta property="og:image" content="images/surf_barrel.jpg">
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(fonts/InterTight.ttf) format('truetype');font-weight:100 900;font-display:swap}
+:root{
+  --navy:#1F2A44; --ink:#1F2A44; --mute:#5A6275;
+  --cream:#EFE8D8; --rust:#B8481F; --orange:#E59A5B; --gold:#E3B566; --teal:#5E9E9B;
+  --tile:#ECECE9; --page:#FFFFFF; --line:#D9DBDF;
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* announcement + header */
+.notice{background:var(--navy);color:var(--cream);font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:64px;height:64px}
+.brand span{font:26px/1 var(--display);letter-spacing:.02em}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.cartbtn{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.cartbtn b{display:inline-block;min-width:1.4em;margin-left:6px;background:var(--orange);color:var(--navy);border-radius:999px;padding:0 6px;font-size:13px}
+@media (max-width:720px){nav{display:none}.cartbtn{margin-left:auto}header .wrap{height:72px}.brand img{width:54px;height:54px}.brand span{font-size:22px}}
+
+/* hero */
+.hero{position:relative;min-height:clamp(340px,46vh,460px);display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--navy)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,42,68,.94) 0%,rgba(31,42,68,.7) 32%,rgba(31,42,68,.25) 58%,rgba(31,42,68,0) 75%)}
+.hero .copy{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:0 20px 56px}
+.hero h1{font:clamp(58px,9vw,150px)/.9 var(--display);margin:0;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 24px rgba(31,42,68,.35)}
+.hero h1 small{display:block;font-size:.36em;line-height:1.1;color:var(--orange);letter-spacing:.04em;margin-bottom:.3em}
+.hero p{max-width:32em;font-size:18px;margin:18px 0 26px;color:#E9E4D8}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--orange);color:var(--navy);font-weight:700;padding:15px 28px;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--gold)}
+@media (max-width:720px){.hero{display:block;min-height:0}.hero>img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;object-position:34% 56%}.hero::after{display:none}.hero .copy{padding:22px 20px 28px}.hero h1{font-size:clamp(48px,14vw,72px)}.hero p{font-size:17px;margin:6px 0 18px}}
+
+
+@media (min-width:900px){
+  .hero{align-items:center}
+  .hero::after{background:linear-gradient(to left,rgba(31,42,68,.88) 0%,rgba(31,42,68,.6) 38%,rgba(31,42,68,0) 62%)}
+  .hero>img{object-position:30% 56%}
+  .hero .copy{width:auto;max-width:760px;margin:0 0 0 auto;padding:40px max(4vw,28px) 40px 20px}
+  .hero h1{font-size:clamp(54px,5.6vw,96px)}
+  .hero p{font-size:16px;margin:12px 0 20px}
+  .hero .copy{padding-top:28px;padding-bottom:28px}
+}
+
+/* full-width photo breaks */
+.break{position:relative;min-height:min(72vh,680px);display:flex;align-items:flex-end;overflow:hidden;background:var(--navy)}
+.break>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.break .wrap{position:relative;z-index:1;width:100%;padding-bottom:48px}
+.break p{font:clamp(34px,5vw,64px)/.95 var(--display);text-transform:uppercase;margin:0;max-width:13em}
+.break.tube>img{object-position:50% 55%}
+.break.tube::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,42,68,.8),rgba(31,42,68,0) 55%)}
+.break.tube p{color:var(--cream)}
+.break.wave{align-items:center}
+.break.wave>img{object-position:60% 50%}
+.break.wave .wrap{padding:0 20px}
+.break.wave p{color:var(--navy);max-width:8.5em}
+.break.wave .btn{margin-top:22px;background:var(--navy);color:#fff}
+.break.wave .btn:hover{background:var(--rust)}
+@media (max-width:720px){.break{min-height:62svh}.break.wave>img{object-position:72% 50%}.break.wave::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}}
+
+/* the 70s stripe: the one loud thing */
+.stripes{height:28px;background:linear-gradient(var(--orange) 0 25%,var(--rust) 25% 50%,var(--gold) 50% 75%,var(--teal) 75% 100%)}
+.stripes.thin{height:14px}
+
+/* section heads */
+.sec.shop{padding-top:40px}
+.sec{padding:72px 0}
+.head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font:clamp(40px,6vw,64px)/.95 var(--display);margin:0;text-transform:uppercase}
+.head p{margin:0;color:var(--mute)}
+
+/* product grid, surf-shop style */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.card{text-align:left;border:0;background:none;padding:0}
+.card .ph{position:relative;background:var(--tile);aspect-ratio:1/1;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.card .ph img.alt{position:absolute;inset:0;opacity:0}
+.card:hover .ph img.alt{opacity:1}
+.more{background:var(--navy);color:var(--cream);aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;text-decoration:none}
+.more img{width:42%;max-width:130px;margin-bottom:16px}
+.more strong{font:clamp(22px,2.4vw,30px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.more span{margin-top:8px;color:var(--orange);font-weight:600;font-size:15px}
+.more:hover span{text-decoration:underline}
+/* payment marks */
+.paymarks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.paymarks .lock{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;width:100%;margin-bottom:2px}
+.paymarks .lock svg{width:14px;height:14px}
+.paymarks i{font-style:normal;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:3px 7px;opacity:.85}
+footer .paymarks{grid-column:1/-1;margin:0}
+.card h3{font-size:16px;margin:12px 0 2px;font-weight:700}
+.card .meta{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.card .price{font-weight:700;margin-top:4px}
+
+/* product dialog */
+dialog{border:0;padding:0;max-width:min(1040px,96vw);width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(31,42,68,.55)}
+.pd{display:grid;grid-template-columns:1.1fr 1fr}
+@media (max-width:820px){.pd{grid-template-columns:1fr}}
+.gal .main{background:var(--tile);aspect-ratio:1/1;overflow:hidden;cursor:zoom-in;position:relative;touch-action:pan-y}
+.gal .main img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease;transform-origin:50% 50%}
+.gal .main.zoomed{cursor:zoom-out;touch-action:none}
+.gal .main.zoomed img{transform:scale(2.3);transition:none}
+.zoomhint{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.9);color:var(--navy);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;pointer-events:none}
+.gal .main.zoomed .zoomhint{display:none}
+.thumbs{display:flex;gap:8px;padding:8px}
+.thumbs button{border:2px solid transparent;padding:0;background:var(--tile);width:72px;height:72px}
+.thumbs button[aria-pressed=true]{border-color:var(--navy)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:32px 30px;position:relative}
+.x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:30px;line-height:1;padding:6px 10px}
+.info h2{font:44px/.95 var(--display);margin:0 0 8px;text-transform:uppercase}
+.info .price{font-size:22px;font-weight:700;margin:0 0 18px}
+.info .desc{color:var(--mute);margin:0 0 20px}
+.label{font-weight:700;font-size:15px;margin:0 0 8px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.sizes button{min-width:54px;border:1.5px solid var(--navy);background:#fff;padding:10px 12px;font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--navy);color:#fff}
+.small{font-size:14px;color:var(--mute)}
+.info .btn{width:100%;margin-top:18px;font-size:17px}
+.facts{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts li{margin:3px 0}
+
+/* story */
+.story{background:var(--cream)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.story .wrap{grid-template-columns:1fr}}
+.story h2{font:clamp(44px,6vw,72px)/.92 var(--display);margin:0 0 18px;text-transform:uppercase}
+.story p{max-width:34em;font-size:18px}
+.story .sig{font:28px var(--display);margin-top:20px}
+.story img{background:var(--tile)}
+
+/* info blocks */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cols h3{font:28px/1 var(--display);text-transform:uppercase;margin:0 0 12px}
+.cols p{margin:0 0 10px;max-width:36em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+
+/* cart drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(31,42,68,.2)}
+.drawer.open{transform:none}
+.shade{position:fixed;inset:0;background:rgba(31,42,68,.55);z-index:39;display:none}
+.shade.open{display:block}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font:30px var(--display);margin:0;text-transform:uppercase}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{background:var(--tile)}
+.line b{display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff}
+.qty .rm{width:auto;height:auto;border:0;background:none;margin-left:6px;text-decoration:underline;font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:30px 0}
+form.co{display:grid;gap:10px;margin-top:18px}
+form.co label{font-size:14px;font-weight:600;display:grid;gap:4px}
+form.co input{font:inherit;padding:11px 12px;border:1.5px solid #B9BDC6;border-radius:6px}
+form.co input:focus{border-color:var(--navy);outline:none}
+.df{padding:16px 20px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;margin:3px 0}
+.sum.total{font-weight:800;font-size:18px;margin-top:8px}
+.df .btn{width:100%;margin-top:12px}
+.err{color:var(--rust);font-size:14px;margin:8px 0 0}
+
+/* footer */
+footer{background:var(--navy);color:var(--cream);padding:56px 0 30px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+@media (max-width:720px){footer .wrap{grid-template-columns:1fr}}
+.big{font:clamp(64px,12vw,150px)/.85 var(--display);color:var(--orange);margin:0;text-transform:uppercase}
+footer a{display:block;text-decoration:none;margin:4px 0}
+footer a:hover{text-decoration:underline}
+.legal{grid-column:1/-1;color:#AEB4C2;font-size:13px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="notice">Delivery to any Pudo locker in South Africa: R65.</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="V74 Surf Co. home"><img src="images/logo_navy.png" alt=""><span>V74 SURF CO.</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#story">Our story</a>
+      <a href="#help">Sizes and delivery</a>
+    </nav>
+    <button class="cartbtn" id="openCart" aria-label="Open your bag">Bag <b id="count">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="images/surf_barrel.jpg" alt="A surfer riding deep in a blue barrel" fetchpriority="high">
+    <div class="copy">
+      <h1>The First Drop</h1>
+      <p>Seven retro surf tees.</p>
+      <div><a class="btn" href="#shop">Shop the drop</a></div>
+    </div>
+  </section>
+  <div class="stripes" role="presentation"></div>
+
+  <section id="shop" class="sec shop">
+    <div class="wrap">
+      <div class="head"><h2>Shop tees</h2><p>R349 each. Sizes S to 2XL.</p></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="break tube" aria-label="Surfer inside a tube">
+    <img src="images/surf_tube.jpg" alt="A surfer crouched inside a breaking tube" loading="lazy">
+    <div class="wrap"><p>Retro surf tees<br>from South Africa.</p></div>
+  </section>
+
+  <section id="story" class="story sec">
+    <div class="wrap">
+      <img src="images/13_navy_back.jpg" alt="Dawn Patrol tee in navy, worn on the beach with a surfboard">
+      <div>
+        <h2>Surf tees like they used to make.</h2>
+        <p>Bold back prints. Two or three colours. Nothing busy.</p>
+        <p>The kind of tee the old surf shops sold, and nobody really makes any more. So we do, in small runs, pressed by hand.</p>
+      </div>
+    </div>
+  </section>
+  <div class="stripes thin" role="presentation"></div>
+
+  <section id="help" class="sec">
+    <div class="wrap cols">
+      <div>
+        <h3>Size guide</h3>
+        <p>Comfort fit. Measured flat across the chest, armpit to armpit. Sizes can vary by 1–2 cm.</p>
+        <table>
+          <thead><tr><th>Size</th><th>Chest (half)</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>51 cm</td></tr><tr><td>M</td><td>54 cm</td></tr><tr><td>L</td><td>57 cm</td></tr><tr><td>XL</td><td>60 cm</td></tr><tr><td>2XL</td><td>63 cm</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top:10px">Between sizes? Lay your favourite tee flat, measure it, and pick the closest.</p>
+      </div>
+      <div>
+        <h3>Delivery</h3>
+        <p>Tees are made to order and sent within 5 working days.</p>
+        <p>Delivery is R65 to any Pudo locker in South Africa. You choose the locker at checkout, and you'll get an SMS with a PIN when it arrives.</p>
+        <p><a href="https://www.google.com/maps/search/pudo+locker" target="_blank" rel="noopener">Find a Pudo locker near you on Google Maps</a></p>
+      </div>
+      <div>
+        <h3>Returns</h3>
+        <p>Wrong size or changed your mind? Send it back unworn within 7 days of collecting it for an exchange or a refund. You pay the return delivery.</p>
+        <p>Problem with a print? Message us and we'll sort it out.</p>
+        <p>Questions: <a href="mailto:gehlig74@gmail.com" style="display:inline">gehlig74@gmail.com</a> or <a href="https://instagram.com/v74surf" style="display:inline" target="_blank" rel="noopener">@v74surf</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="break wave" aria-label="Follow V74 on Instagram">
+    <img src="images/surf_wave.jpg" alt="A blue wave curling into a barrel" loading="lazy">
+    <div class="wrap"><p>See the new drops first.</p><a class="btn" href="https://instagram.com/v74surf" target="_blank" rel="noopener">Follow @v74surf</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">V74<br>Surf Co.</p>
+    <div>
+      <a href="#shop">Shop tees</a>
+      <a href="#story">Our story</a>
+      <a href="#help">Sizes and delivery</a>
+    </div>
+    <div>
+      <a href="https://instagram.com/v74surf" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:gehlig74@gmail.com">Email</a>
+    </div>
+    <div class="paymarks"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Paystack</span><i>Visa</i><i>Mastercard</i><i>Apple Pay</i><i>Google Pay</i><i>EFT</i></div>
+    <p class="legal">© 2026 V74 Surf Co. South Africa. Surf photos by Keaton Dickinson, byronetmedia and Jeremy Bishop on Unsplash.</p>
+  </div>
+</footer>
+
+<!-- product dialog -->
+<dialog id="pd" aria-labelledby="pdName">
+  <div class="pd">
+    <div class="gal">
+      <div class="main" id="pdMain"><img id="pdImg" src="" alt=""><span class="zoomhint">Tap to zoom</span></div>
+      <div class="thumbs" id="pdThumbs"></div>
+    </div>
+    <div class="info">
+      <button class="x" id="pdClose" aria-label="Close">×</button>
+      <h2 id="pdName"></h2>
+      <p class="price">R349</p>
+      <p class="desc" id="pdDesc"></p>
+      <p class="label">Colour: <span id="pdColour" style="font-weight:400"></span></p>
+      <p class="label" style="margin-top:16px">Size</p>
+      <div class="sizes" id="pdSizes" role="group" aria-label="Choose a size"></div>
+      <p class="small"><a href="#help" id="pdSizeLink">Size guide</a></p>
+      <button class="btn" id="pdAdd">Add to bag</button>
+      <p class="err" id="pdErr" hidden>Choose a size first.</p>
+      <ul class="facts">
+        <li>180g cotton tee, comfort fit</li>
+        <li>Soft DTF print, pressed by hand</li>
+        <li>Wash inside out, cold. Don't iron the print.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<!-- cart -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <div class="dh"><h2>Your bag</h2><button class="x" style="position:static" id="closeCart" aria-label="Close bag">×</button></div>
+  <div class="db">
+    <div id="lines"></div>
+    <form class="co" id="co" novalidate>
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Email (for your receipt)<input name="email" type="email" autocomplete="email" required></label>
+      <label>Cellphone (for the Pudo SMS)<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Pudo locker to deliver to<input name="locker" placeholder="e.g. Engen Clearwater, Roodepoort" required></label>
+      <p class="small" style="margin:0"><a href="https://www.google.com/maps/search/pudo+locker" target="_blank" rel="noopener">Find your nearest Pudo locker on Google Maps</a></p>
+    </form>
+  </div>
+  <div class="df">
+    <div class="sum"><span>Tees</span><span id="sub">R0</span></div>
+    <div class="sum"><span>Delivery to a Pudo locker</span><span id="del">R65</span></div>
+    <div class="sum total"><span>Total</span><span id="tot">R0</span></div>
+    <button class="btn" id="pay">Pay securely</button>
+    <p class="err" id="payErr" hidden></p>
+    <div class="paymarks"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Paystack</span><i>Visa</i><i>Mastercard</i><i>Apple Pay</i><i>Google Pay</i><i>EFT</i></div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<script>
+/* ===== settings ===== */
+const PAYSTACK_PUBLIC_KEY = 'pk_test_REPLACE_ME'; // Paystack › Settings › API Keys (public key only)
+const PRICE = 349, DELIVERY = 65;
+const SIZES = ['S','M','L','XL','2XL'];
+
+/* ===== the 7 launch designs ===== */
+const P = [
+ {id:'wave-lines', name:'Wave Lines', colour:'Navy', hex:'#1F2A44', where:'Back print + chest logo',
+  desc:'A sunset over the sea in wave lines, orange and gold on top, teal below. Big on the back, small V74 logo on the chest.',
+  img:['20_navy_back','20_navy_front','20_navy_frontzoom']},
+ {id:'dawn-patrol', name:'Dawn Patrol', colour:'Navy', hex:'#1F2A44', where:'Back print + chest logo',
+  desc:'First in, last out. A longboard against a rising sun, on the back, with a small V74 logo on the chest.',
+  img:['13_navy_back','13_navy_front','13_navy_frontzoom']},
+ {id:'those-were-the-days', name:'Those Were The Days', colour:'Black', hex:'#1A1A1A', where:'Back print + chest logo',
+  desc:'70s lettering with a cream, rust and gold swoosh. Back print, small V74 logo on the chest.',
+  img:['12_black_back','12_black_front','12_black_frontzoom']},
+ {id:'est-1974', name:'Est. 1974', colour:'Khaki', hex:'#9C8A66', where:'Front print',
+  desc:'V74 over retro stripes in teal, orange and rust, with a breaking wave. Across the chest.',
+  img:['07_khaki_front','07_khaki_frontcloseup']},
+ {id:'square-wave', name:'Square Wave', colour:'Navy', hex:'#1F2A44', where:'Front print',
+  desc:'A boxed wave and V74 Surf Co. in cream, simple and clean. Across the chest.',
+  img:['09_navy_front','09_navy_frontcloseup']},
+ {id:'surf-script', name:'Surf Script', colour:'Military Green', hex:'#4A4F34', where:'Front print',
+  desc:'Old-school surf script on a board, in cream. Across the chest.',
+  img:['10_olive_front','10_olive_frontcloseup']},
+ {id:'groovy-board', name:'Groovy Board', colour:'Stone', hex:'#CFC3A8', where:'Front print',
+  desc:'Groovy V74 SURF lettering in a navy surfboard. Across the chest.',
+  img:['05_stone_front','05_stone_frontcloseup']},
+];
+const im = n => 'images/'+n+'.jpg';
+const R = n => 'R'+n.toLocaleString('en-ZA');
+
+/* grid */
+const grid=document.getElementById('grid');
+P.forEach(p=>{
+  const b=document.createElement('button'); b.className='card'; b.type='button';
+  b.innerHTML=`<div class="ph"><img src="${im(p.img[0])}" alt="${p.name} tee in ${p.colour.toLowerCase()}" loading="lazy">
+    <img class="alt" src="${im(p.img[1])}" alt="" loading="lazy"></div>
+    <h3>${p.name}</h3><div class="meta"><span class="sw" style="background:${p.hex}"></span>${p.colour}, ${p.where.toLowerCase()}</div>
+    <div class="price">${R(PRICE)}</div>`;
+  b.addEventListener('click',()=>openP(p));
+  grid.appendChild(b);
+});
+{const m=document.createElement('a');m.className='more';m.href='https://instagram.com/v74surf';m.target='_blank';m.rel='noopener';
+ m.innerHTML='<img src="images/logo_cream.png" alt=""><strong>More drops coming</strong><span>Follow @v74surf</span>';grid.appendChild(m);}
+
+/* product dialog */
+const dlg=document.getElementById('pd'); let cur=null, size=null;
+function openP(p){
+  cur=p; size=null;
+  pdName.textContent=p.name; pdDesc.textContent=p.desc; pdColour.textContent=p.colour;
+  setImg(0);
+  pdThumbs.innerHTML=''; p.img.forEach((n,i)=>{const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','View photo '+(i+1));t.setAttribute('aria-pressed',i===0);t.innerHTML=`<img src="${im(n)}" alt="">`;t.onclick=()=>setImg(i);pdThumbs.appendChild(t);});
+  pdSizes.innerHTML=''; SIZES.forEach(s=>{const t=document.createElement('button');t.type='button';t.textContent=s;t.setAttribute('aria-pressed','false');t.onclick=()=>{size=s;pdErr.hidden=true;[...pdSizes.children].forEach(c=>c.setAttribute('aria-pressed',c===t));};pdSizes.appendChild(t);});
+  pdErr.hidden=true; dlg.showModal();
+}
+function setImg(i){if(window.unzoom)unzoom();pdImg.src=im(cur.img[i]);pdImg.alt=cur.name+' tee in '+cur.colour.toLowerCase()+', photo '+(i+1);[...pdThumbs.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));}
+pdClose.onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+pdSizeLink.onclick=()=>dlg.close();
+pdAdd.onclick=()=>{
+  if(!size){pdErr.hidden=false;return;}
+  const k=cur.id+'|'+size, l=cart.find(x=>x.k===k);
+  l?l.q++:cart.push({k,id:cur.id,size,q:1});
+  save(); dlg.close(); openCart();
+};
+
+/* cart */
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('v74bag')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('v74bag',JSON.stringify(cart))}catch(e){} render();}
+const byId=id=>P.find(p=>p.id===id);
+function qty(){return cart.reduce((a,l)=>a+l.q,0)}
+function render(){
+  count.textContent=qty();
+  if(!cart.length){lines.innerHTML='<p class="empty">Your bag is empty. Pick a tee from the shop.</p>';}
+  else lines.innerHTML=cart.map((l,i)=>{const p=byId(l.id);return `<div class="line"><img src="${im(p.img[0])}" alt="">
+    <div><b>${p.name}</b><span class="small">${p.colour}, size ${l.size}</span>
+    <div class="qty"><button type="button" aria-label="One less" data-i="${i}" data-d="-1">−</button><span>${l.q}</span><button type="button" aria-label="One more" data-i="${i}" data-d="1">+</button>
+    <button type="button" class="rm" data-r="${i}">Remove</button></div></div><b>${R(PRICE*l.q)}</b></div>`}).join('');
+  const sub=PRICE*qty(); document.getElementById('sub').textContent=R(sub);
+  del.textContent=cart.length?R(DELIVERY):'R0';
+  tot.textContent=R(cart.length?sub+DELIVERY:0);
+  pay.textContent=cart.length?'Pay '+R(sub+DELIVERY)+' securely':'Pay securely';
+  pay.disabled=!cart.length;
+}
+lines.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.d){const l=cart[t.dataset.i];l.q+=+t.dataset.d;if(l.q<1)cart.splice(t.dataset.i,1);save();}
+  if(t.dataset.r){cart.splice(t.dataset.r,1);save();}
+});
+function openCart(){drawer.classList.add('open');shade.classList.add('open');drawer.setAttribute('aria-hidden','false');closeCart.focus();}
+function shut(){drawer.classList.remove('open');shade.classList.remove('open');drawer.setAttribute('aria-hidden','true');}
+openCartBtn=document.getElementById('openCart'); openCartBtn.onclick=openCart;
+closeCart.onclick=shut; shade.onclick=shut;
+addEventListener('keydown',e=>{if(e.key==='Escape')shut();});
+
+/* checkout via Paystack */
+pay.onclick=()=>{
+  payErr.hidden=true;
+  const f=new FormData(co), v=k=>(f.get(k)||'').trim();
+  const missing=['name','email','phone','locker'].filter(k=>!v(k));
+  if(missing.length){payErr.textContent='Fill in your name, email, cellphone and Pudo locker to continue.';payErr.hidden=false;return;}
+  if(!/^\S+@\S+\.\S+$/.test(v('email'))){payErr.textContent='Check your email address. It needs an @ and a dot.';payErr.hidden=false;return;}
+  if(typeof PaystackPop==='undefined'||PAYSTACK_PUBLIC_KEY.includes('REPLACE')){payErr.textContent='Payments are not switched on yet. Message @v74surf on Instagram to order.';payErr.hidden=false;return;}
+  const items=cart.map(l=>{const p=byId(l.id);return `${l.q} x ${p.name} (${p.colour}, ${l.size})`}).join('; ');
+  const total=PRICE*qty()+DELIVERY;
+  const ref='V74-'+Date.now().toString(36).toUpperCase();
+  new PaystackPop().newTransaction({
+    key:PAYSTACK_PUBLIC_KEY, email:v('email'), amount:total*100, currency:'ZAR', reference:ref,
+    metadata:{custom_fields:[
+      {display_name:'Order',variable_name:'order',value:items},
+      {display_name:'Name',variable_name:'name',value:v('name')},
+      {display_name:'Cellphone',variable_name:'phone',value:v('phone')},
+      {display_name:'Pudo locker',variable_name:'locker',value:v('locker')}
+    ]},
+    onSuccess:t=>{cart=[];save();shut();co.reset();toast('Paid. Thank you! Your order number is '+(t.reference||ref)+'. Check your email for the receipt.',9000);},
+    onCancel:()=>{payErr.textContent='Payment cancelled. Your bag is still saved.';payErr.hidden=false;}
+  });
+};
+
+
+/* zoom on the product photo */
+(function(){
+  const box=document.getElementById('pdMain'), img=document.getElementById('pdImg');
+  function at(e){const r=box.getBoundingClientRect();const x=((e.clientX-r.left)/r.width)*100,y=((e.clientY-r.top)/r.height)*100;img.style.transformOrigin=Math.max(0,Math.min(100,x))+'% '+Math.max(0,Math.min(100,y))+'%';}
+  let down=null;
+  box.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+  box.addEventListener('pointerup',e=>{
+    if(!down)return; const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>8; down=null;
+    if(moved)return;
+    if(box.classList.toggle('zoomed'))at(e); else img.style.transformOrigin='50% 50%';
+  });
+  box.addEventListener('pointermove',e=>{if(box.classList.contains('zoomed'))at(e);});
+  box.addEventListener('mouseleave',()=>{box.classList.remove('zoomed');img.style.transformOrigin='50% 50%';});
+  const h=box.querySelector('.zoomhint'); if(matchMedia('(hover:hover)').matches)h.textContent='Click to zoom';
+  window.unzoom=()=>{box.classList.remove('zoomed');img.style.transformOrigin='50% 50%';};
+})();
+
+function toast(m,ms=2600){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms);}
+render();
+</script>
+</body>
+</html>
