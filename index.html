@@ -206,7 +206,7 @@ footer a:hover{text-decoration:underline}
 </head>
 <body>
 
-<div class="notice">Delivery to any Pudo locker in South Africa: R65.</div>
+<div class="notice">Orders open in January. Delivery to any Pudo locker in South Africa: R65.</div>
 
 <header>
   <div class="wrap">
@@ -277,7 +277,7 @@ footer a:hover{text-decoration:underline}
       <div>
         <h3>Returns</h3>
         <p>Wrong size or changed your mind? Send it back unworn within 7 days of collecting it for an exchange or a refund. You pay the return delivery.</p>
-        <p>Problem with a print? Message us and we'll sort it out.</p>
+        <p>Problem with a print? Message us and we'll sort it out. <a href="policies.html" style="display:inline">Full delivery, returns and refunds policy</a>.</p>
         <p>Questions: <a href="mailto:hello@v74surf.co.za" style="display:inline">hello@v74surf.co.za</a> or <a href="https://instagram.com/v74surf" style="display:inline" target="_blank" rel="noopener">@v74surf</a></p>
       </div>
     </div>
@@ -295,6 +295,7 @@ footer a:hover{text-decoration:underline}
       <a href="#shop">Shop tees</a>
       <a href="#story">Our story</a>
       <a href="#help">Sizes and delivery</a>
+      <a href="policies.html">Delivery, returns and refunds</a>
     </div>
     <div>
       <a href="https://instagram.com/v74surf" target="_blank" rel="noopener">Instagram</a>
@@ -360,6 +361,7 @@ footer a:hover{text-decoration:underline}
 <script src="https://js.paystack.co/v2/inline.js"></script>
 <script>
 /* ===== settings ===== */
+const ORDERS_OPEN = false; // set to true on launch day, with the live public key
 const PAYSTACK_PUBLIC_KEY = 'pk_test_666e80b82b80a6077ee0a6dc3d58839b58f28930'; // Paystack › Settings › API Keys (public key only)
 const PRICE = 349, DELIVERY = 65;
 const SIZES = ['S','M','L','XL','2XL'];
@@ -441,8 +443,8 @@ function render(){
   const sub=PRICE*qty(); document.getElementById('sub').textContent=R(sub);
   del.textContent=cart.length?R(DELIVERY):'R0';
   tot.textContent=R(cart.length?sub+DELIVERY:0);
-  pay.textContent=cart.length?'Pay '+R(sub+DELIVERY)+' securely':'Pay securely';
-  pay.disabled=!cart.length;
+  pay.textContent=!ORDERS_OPEN?'Orders open in January':cart.length?'Pay '+R(sub+DELIVERY)+' securely':'Pay securely';
+  pay.disabled=!ORDERS_OPEN||!cart.length;
 }
 lines.addEventListener('click',e=>{const t=e.target;
   if(t.dataset.d){const l=cart[t.dataset.i];l.q+=+t.dataset.d;if(l.q<1)cart.splice(t.dataset.i,1);save();}
@@ -457,6 +459,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')shut();});
 /* checkout via Paystack */
 pay.onclick=()=>{
   payErr.hidden=true;
+  if(!ORDERS_OPEN)return;
   const f=new FormData(co), v=k=>(f.get(k)||'').trim();
   const missing=['name','email','phone','locker'].filter(k=>!v(k));
   if(missing.length){payErr.textContent='Fill in your name, email, cellphone and Pudo locker to continue.';payErr.hidden=false;return;}
