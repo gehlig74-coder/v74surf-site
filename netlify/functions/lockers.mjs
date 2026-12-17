@@ -1,4 +1,4 @@
-// Returns the list of Pudo lockers (online, type "Locker") in a small format for the checkout search.
+// Returns the list of Pudo lockers (type "Locker", online or offline: Pudo's status flips often, so offline ones are kept) in a small format for the checkout search.
 // Source: The Courier Guy public endpoint (no key needed, confirmed by TCG support 17 Dec 2026, case #03661157).
 const SRC = 'https://api-pudo.co.za/api/v1/guest/lockers-data';
 
@@ -27,7 +27,7 @@ export default async () => {
     if (!r.ok) throw new Error('Pudo list returned ' + r.status);
     const all = await r.json();
     const list = (Array.isArray(all) ? all : [])
-      .filter(l => l && l.type && l.type.id === 2 && l.status === 'online')
+      .filter(l => l && l.type && l.type.id === 2)
       .map(l => {
         const d = l.detailed_address || {};
         return {
