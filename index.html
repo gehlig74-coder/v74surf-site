@@ -503,7 +503,7 @@ function loadLockers(){
   lockers=[];
   fetch('/api/lockers?v=2').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     if(!Array.isArray(d)||!d.length)throw 0;
-    lockers=d.map(l=>Object.assign(l,{k:(l.n+' '+l.a+' '+l.t+' '+l.p).toLowerCase()}));
+    lockers=d.map(l=>{const k=(l.n+' '+l.a+' '+l.t+' '+l.p).toLowerCase();return Object.assign(l,{k,kc:k.replace(/[^a-z0-9]/g,'')});});
     findLockers();
   }).catch(()=>{lockersFailed=true;lockers=null;lockerList.hidden=true;lockerUI(false);});
 }
@@ -518,7 +518,8 @@ function findLockers(){
   if(!lockerSearchOn()||q.length<2||lockerCode.value){lockerList.hidden=true;return;}
   if(!lockers||!lockers.length){lockerList.innerHTML='<li class="none">Loading lockers…</li>';lockerList.hidden=false;return;}
   const words=q.split(/\s+/);
-  const hits=lockers.filter(l=>words.every(w=>l.k.includes(w))).slice(0,8);
+  const qc=q.replace(/[^a-z0-9]/g,'');
+  const hits=lockers.filter(l=>words.every(w=>l.k.includes(w)||l.kc.includes(w.replace(/[^a-z0-9]/g,'')))||(qc.length>2&&l.kc.includes(qc))).slice(0,8);
   if(!hits.length){lockerList.innerHTML='<li class="none">No locker found. Try your suburb or town.</li>';lockerList.hidden=false;return;}
   for(const l of hits){
     const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),a=document.createElement('span');
