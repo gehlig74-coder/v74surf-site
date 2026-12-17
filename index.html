@@ -183,6 +183,12 @@ th{font-weight:700}
 .qty .rm{width:auto;height:auto;border:0;background:none;margin-left:6px;text-decoration:underline;font-size:13px;color:var(--mute)}
 .empty{color:var(--mute);padding:30px 0}
 form.co{display:grid;gap:10px;margin-top:18px}
+.lk{list-style:none;margin:-4px 0 0;padding:0;border:1.5px solid var(--navy);border-radius:8px;background:#fff;max-height:260px;overflow:auto}
+.lk button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e1d6;background:#fff;padding:10px 12px;font:inherit;color:var(--navy);cursor:pointer}
+.lk li:last-child button{border-bottom:0}
+.lk button:hover,.lk button:focus{background:var(--cream);outline:none}
+.lk b{display:block;font-size:15px}.lk span{display:block;font-size:13px;color:var(--mute)}
+.lk .none{padding:10px 12px;font-size:14px;color:var(--mute)}
 form.co label{font-size:14px;font-weight:600;display:grid;gap:4px}
 form.co input{font:inherit;padding:11px 12px;border:1.5px solid #B9BDC6;border-radius:6px}
 form.co input:focus{border-color:var(--navy);outline:none}
@@ -343,8 +349,10 @@ footer a:hover{text-decoration:underline}
       <label>Full name<input name="name" autocomplete="name" required></label>
       <label>Email (for your receipt)<input name="email" type="email" autocomplete="email" required></label>
       <label>Cellphone (for the Pudo SMS)<input name="phone" type="tel" autocomplete="tel" required></label>
-      <label>Pudo locker to deliver to (type its name and area)<input name="locker" placeholder="e.g. Engen Clearwater, Roodepoort" autocomplete="off" required></label>
-      <p class="small" style="margin:0">Not sure which one? <a href="https://www.google.com/maps/search/pudo+locker" target="_blank" rel="noopener">Find your nearest Pudo locker on Google Maps</a> (opens in a new tab), then come back and type its name above. We'll confirm the locker with you before we send.</p>
+      <label><span id="lockerLbl">Pudo locker to deliver to (type its name and area)</span><input name="locker" id="locker" placeholder="e.g. Engen Clearwater, Roodepoort" autocomplete="off" required aria-controls="lockerList"></label>
+      <input type="hidden" name="locker_code" id="lockerCode">
+      <ul class="lk" id="lockerList" hidden></ul>
+      <p class="small" id="lockerHelp" style="margin:0">Not sure which one? <a href="https://www.google.com/maps/search/pudo+locker" target="_blank" rel="noopener">Find your nearest Pudo locker on Google Maps</a> (opens in a new tab), then come back and type its name above. We'll confirm the locker with you before we send.</p>
     </form>
   </div>
   <div class="df">
@@ -463,6 +471,7 @@ pay.onclick=()=>{
   const f=new FormData(co), v=k=>(f.get(k)||'').trim();
   const missing=['name','email','phone','locker'].filter(k=>!v(k));
   if(missing.length){payErr.textContent='Fill in your name, email, cellphone and Pudo locker to continue.';payErr.hidden=false;return;}
+  if(lockerSearchOn()&&!v('locker_code')){payErr.textContent='Pick your Pudo locker from the list.';payErr.hidden=false;lockerIn.focus();return;}
   if(!/^\S+@\S+\.\S+$/.test(v('email'))){payErr.textContent='Check your email address. It needs an @ and a dot.';payErr.hidden=false;return;}
   if(typeof PaystackPop==='undefined'||PAYSTACK_PUBLIC_KEY.includes('REPLACE')){payErr.textContent='Payments are not switched on yet. Message @v74surf on Instagram to order.';payErr.hidden=false;return;}
   const items=cart.map(l=>{const p=byId(l.id);return `${l.q} x ${p.name} (${p.colour}, ${l.size})`}).join('; ');
@@ -474,13 +483,54 @@ pay.onclick=()=>{
       {display_name:'Order',variable_name:'order',value:items},
       {display_name:'Name',variable_name:'name',value:v('name')},
       {display_name:'Cellphone',variable_name:'phone',value:v('phone')},
-      {display_name:'Pudo locker',variable_name:'locker',value:v('locker')}
+      {display_name:'Pudo locker',variable_name:'locker',value:v('locker')+(v('locker_code')?' ['+v('locker_code')+']':'')}
     ]},
-    onSuccess:t=>{cart=[];save();shut();co.reset();toast('Paid. Thank you! Your order number is '+(t.reference||ref)+'. Check your email for the receipt.',9000);},
+    onSuccess:t=>{cart=[];save();shut();co.reset();lockerCode.value='';toast('Paid. Thank you! Your order number is '+(t.reference||ref)+'. Check your email for the receipt.',9000);},
     onCancel:()=>{payErr.textContent='Payment cancelled. Your bag is still saved.';payErr.hidden=false;}
   });
 };
 
+
+/* Pudo locker search (list from /api/lockers; falls back to typing if it can't load) */
+const LOCKER_SEARCH = /[?&]lockertest\b/.test(location.search); // set to true once tested
+const lockerIn=document.getElementById('locker'), lockerCode=document.getElementById('lockerCode'), lockerList=document.getElementById('lockerList');
+let lockers=null, lockersFailed=false;
+function lockerSearchOn(){return LOCKER_SEARCH&&!lockersFailed;}
+function loadLockers(){
+  if(lockers||lockersFailed||!LOCKER_SEARCH)return;
+  lockers=[];
+  fetch('/api/lockers').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    if(!Array.isArray(d)||!d.length)throw 0;
+    lockers=d.map(l=>Object.assign(l,{k:(l.n+' '+l.a+' '+l.t+' '+l.p).toLowerCase()}));
+    findLockers();
+  }).catch(()=>{lockersFailed=true;lockers=null;lockerList.hidden=true;lockerUI(false);});
+}
+function lockerUI(on){
+  document.getElementById('lockerLbl').textContent=on?'Pudo locker to deliver to':'Pudo locker to deliver to (type its name and area)';
+  lockerIn.placeholder=on?'Search your suburb, town or mall':'e.g. Engen Clearwater, Roodepoort';
+  document.getElementById('lockerHelp').hidden=on;
+}
+function findLockers(){
+  const q=lockerIn.value.toLowerCase().trim();
+  lockerList.innerHTML='';
+  if(!lockerSearchOn()||q.length<2||lockerCode.value){lockerList.hidden=true;return;}
+  if(!lockers||!lockers.length){lockerList.innerHTML='<li class="none">Loading lockers…</li>';lockerList.hidden=false;return;}
+  const words=q.split(/\s+/);
+  const hits=lockers.filter(l=>words.every(w=>l.k.includes(w))).slice(0,8);
+  if(!hits.length){lockerList.innerHTML='<li class="none">No locker found. Try your suburb or town.</li>';lockerList.hidden=false;return;}
+  for(const l of hits){
+    const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),a=document.createElement('span');
+    b.type='button';n.textContent=l.n;a.textContent=l.a||[l.t,l.p].filter(Boolean).join(', ');
+    b.append(n,a);b.onclick=()=>{lockerIn.value=l.n+(l.t?', '+l.t:'');lockerCode.value=l.c;lockerList.hidden=true;};
+    li.append(b);lockerList.append(li);
+  }
+  lockerList.hidden=false;
+}
+if(LOCKER_SEARCH){
+  lockerUI(true);
+  lockerIn.addEventListener('focus',loadLockers);
+  lockerIn.addEventListener('input',()=>{lockerCode.value='';loadLockers();findLockers();});
+}
 
 /* zoom on the product photo */
 (function(){
