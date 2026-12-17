@@ -499,7 +499,7 @@ function lockerSearchOn(){return LOCKER_SEARCH&&!lockersFailed;}
 function loadLockers(){
   if(lockers||lockersFailed||!LOCKER_SEARCH)return;
   lockers=[];
-  fetch('/api/lockers').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  fetch('/api/lockers?v=2').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     if(!Array.isArray(d)||!d.length)throw 0;
     lockers=d.map(l=>Object.assign(l,{k:(l.n+' '+l.a+' '+l.t+' '+l.p).toLowerCase()}));
     findLockers();
