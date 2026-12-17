@@ -183,7 +183,7 @@ th{font-weight:700}
 .qty .rm{width:auto;height:auto;border:0;background:none;margin-left:6px;text-decoration:underline;font-size:13px;color:var(--mute)}
 .empty{color:var(--mute);padding:30px 0}
 form.co{display:grid;gap:10px;margin-top:18px}
-.lk{list-style:none;margin:-4px 0 0;padding:0;border:1.5px solid var(--navy);border-radius:8px;background:#fff;max-height:260px;overflow:auto}
+.lk{list-style:none;margin:-4px 0 0;padding:0;border:1.5px solid var(--navy);border-radius:8px;background:#fff;max-height:220px;overflow:auto}
 .lk button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e1d6;background:#fff;padding:10px 12px;font:inherit;color:var(--navy);cursor:pointer}
 .lk li:last-child button{border-bottom:0}
 .lk button:hover,.lk button:focus{background:var(--cream);outline:none}
@@ -193,6 +193,8 @@ form.co label{font-size:14px;font-weight:600;display:grid;gap:4px}
 form.co input{font:inherit;padding:11px 12px;border:1.5px solid #B9BDC6;border-radius:6px}
 form.co input:focus{border-color:var(--navy);outline:none}
 .df{padding:16px 20px;border-top:1px solid var(--line)}
+.drawer.typing .df{display:none}
+.drawer.typing .db{padding-bottom:70vh}
 .sum{display:flex;justify-content:space-between;margin:3px 0}
 .sum.total{font-weight:800;font-size:18px;margin-top:8px}
 .df .btn{width:100%;margin-top:12px}
@@ -525,8 +527,11 @@ function findLockers(){
     li.append(b);lockerList.append(li);
   }
   lockerList.hidden=false;
-  requestAnimationFrame(()=>lockerList.scrollIntoView({block:'nearest'}));
+  lockerIn.closest('label').scrollIntoView({block:'start'});
 }
+/* on phones the keyboard hides most of the bag: while typing in the form, hide the totals bar so the fields and locker list have room */
+co.addEventListener('focusin',()=>{if(matchMedia('(pointer:coarse)').matches)drawer.classList.add('typing');});
+co.addEventListener('focusout',()=>setTimeout(()=>{if(!co.contains(document.activeElement))drawer.classList.remove('typing');},150));
 if(LOCKER_SEARCH){
   lockerUI(true);
   lockerIn.addEventListener('focus',loadLockers);
