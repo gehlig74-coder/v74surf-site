@@ -525,6 +525,7 @@ function findLockers(){
     li.append(b);lockerList.append(li);
   }
   lockerList.hidden=false;
+  requestAnimationFrame(()=>lockerList.scrollIntoView({block:'nearest',behavior:'smooth'}));
 }
 if(LOCKER_SEARCH){
   lockerUI(true);
